@@ -16,11 +16,17 @@
  
  class SCD55100X_display{
 	 public:
-	 SCD55100X_display(byte pin_load, byte pin_sdclk, byte pin_sdata);
+	 SCD55100X_display(byte pin_load, byte pin_sdclk, byte pin_sdata); //constructor that initilazies the library with correct pin configuration
+	 void begin(); // function used in setup() to set all three pin to OUTPUT
+	 void lampTest(); // function to verify the working of the display and the helper function _writeByte
 	 
 	 private:
+	 //private variables
+	 // variables to hold the values of load, data, and clk pins
 	 byte _pin_load;
 	 byte _pin_sdata;
 	 byte _pin_sdclk;
 	 
+	 // private helper functions
+	 void _writeByte(byte data);
  }
