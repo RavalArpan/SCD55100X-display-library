@@ -72,3 +72,42 @@ SCD55100X_display::displayChar(byte position, char c){
 		_writeByte(command);
 	}
 }
+
+SCD55100X_display::setCursor(byte position){
+	_cursor_position = position;
+}
+
+SCD55100X_display::print(const char str[]){
+	int len = strlen(str);
+	for (int i = 0; i < len; i++){
+		char c = str[i];
+		if (_cursor_position >= MATRIX_DIGITS) break;
+		displayChar(_cursor_position, c);
+		_cursor_position++;
+	}
+}
+
+SCD55100X_display::setDot(byte digit, byte row, byte col, bool on){
+	if(digit < MATRIX_DIGITS && row < MATRIX_ROW && col < MATRIX_COL){
+		_martix_dots[digit][row][col] = on;
+	}
+}
+
+SCD55100X_display::update(){
+	byte row_opcode[] = {OPCODE_ROW0, OPCODE_ROW1, OPCODE_ROW2, OPCODE_ROW3,OPCODE_ROW4};
+	
+	for(byte d = 0; d < MATRIX_DIGITS; d++){
+		_writeByte(OPCODE_CHAR_ADDR | d);
+
+		for(byte r = 0; r < MATRIX_ROW; r++){
+			byte row_data = 0;
+			
+			for(byte c = 0; c < MATRIX_COL; c++){
+				if(_matrix_dots[d][r][c]){
+					row_data |= (1 << c);
+				}
+			}
+			_writeByte(row_opcode[r] | row_data);
+		}
+	}
+}

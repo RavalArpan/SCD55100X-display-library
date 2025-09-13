@@ -24,7 +24,11 @@
 	 void brightness(byte level); //7 levels of brightness can be set using this function
 	 
 	 void displayChar(byte position, char c);
+	 void setCursor(byte position);
+	 void print(const char str[]);
 	 
+	 void setDot(byte digit, byte row, byte col, bool on);
+	 void update();
 	 
 	 private:
 	 //private variables
@@ -32,6 +36,11 @@
 	 byte _pin_load;
 	 byte _pin_sdata;
 	 byte _pin_sdclk;
+	 
+	 byte _cursor_position;
+	 
+	 // Internal buffer for manual dot control and scrolling
+	 bool _matrix_dots[MAX_DIGITS][MATRIX_ROW][MATRIX_COL];
 	 
 	 // private helper functions
 	 void _writeByte(byte data);
