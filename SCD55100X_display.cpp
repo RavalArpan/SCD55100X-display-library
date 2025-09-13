@@ -33,3 +33,24 @@ SCD55100X_display::lampTest(){
 	delay(2000);
 	_writeByte(0xF0);
 }
+
+SCD55100X_display::clear(){
+	_writeByte(0xC0);
+}
+
+SCD55100X_display::brightness(byte level){
+	byte brightness_cmd = 0xF0; //default 100% brightness
+	
+	switch(level){
+		case 0: brightness_cmd = 0xFF; break; //0% brightness
+		case 1: brightness_cmd = 0xF6; break; //6.6% brightness
+		case 2: brightness_cmd = 0xF5; break; //13% brightness
+		case 3: brightness_cmd = 0xF4; break; //20% brightness
+		case 4: brightness_cmd = 0xF3; break; //27% brightness
+		case 5: brightness_cmd = 0xF2; break; //40% brightness
+		case 6: brightness_cmd = 0xF1; break; //53% brightness
+		case 7: brightness_cmd = 0xF0; break; //100% brightness
+	}
+	
+	_writeByte(brightness_cmd);
+}

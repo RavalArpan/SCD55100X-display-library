@@ -20,6 +20,10 @@
 	 void begin(); // function used in setup() to set all three pin to OUTPUT
 	 void lampTest(); // function to verify the working of the display and the helper function _writeByte
 	 
+	 void clear(); //this will clear the display scree and any data stored in the buffer
+	 void brightness(byte level); //7 levels of brightness can be set using this function
+	 
+	 
 	 private:
 	 //private variables
 	 // variables to hold the values of load, data, and clk pins
