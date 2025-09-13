@@ -23,6 +23,8 @@
 	 void clear(); //this will clear the display scree and any data stored in the buffer
 	 void brightness(byte level); //7 levels of brightness can be set using this function
 	 
+	 void displayChar(byte position, char c);
+	 
 	 
 	 private:
 	 //private variables

@@ -54,3 +54,21 @@ SCD55100X_display::brightness(byte level){
 	
 	_writeByte(brightness_cmd);
 }
+
+//dsiplays a single character at a specific position 
+SCD55100X_display::displayChar(byte position, char c){
+	if (position >= MATRIX_DIGITS) return;
+		
+	
+	_writeByte(OPCODE_CHAR_ADDR | position);
+	
+	const byte row_opcode[] = {OPCODE_ROW0, OPCODE_ROW1, OPCODE_ROW2, OPCODE_ROW3, OPCODE_ROW4};
+	int font_index = (c - 0x20)*MATRIX_ROW;
+
+	for(int row = 0; row < MATRIX_ROW; row++){
+		byte pixel_data = pgm_read_byte_near(Font5x5 + font_index + row);
+		
+		byte command = row_opcode[row] | (pixel_data & 0x1F);
+		_writeByte(command);
+	}
+}
